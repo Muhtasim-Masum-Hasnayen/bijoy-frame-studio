@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>বিজয় ফ্রেম স্টুডিও · Bijoy Frame Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--g:#006a4e;--r:#f42a41;--gold:#f5c518;--bg:#06100c;--card:#0d1f18;--tx:#eaf6f0;--mut:#9fbfb3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;min-height:100vh}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(6,16,12,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:'Playfair Display',serif;font-weight:900;color:var(--gold);font-size:1.2rem}
+.ctrl{display:flex;gap:8px}
+.btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--tx);padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block;transition:.3s}
+.btn:hover,.btn.on{background:var(--r);border-color:var(--r);box-shadow:0 0 18px rgba(244,42,65,.5)}
+.btn.primary{background:var(--g);border-color:var(--g)}
+.btn.primary:hover{background:#00875f;box-shadow:0 0 18px rgba(0,106,78,.8)}
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 6%;position:relative;overflow:hidden}
+.sun{position:absolute;top:50%;left:50%;width:min(420px,80vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ff5b6e,var(--r));opacity:0;z-index:-1;animation:rise 2.4s cubic-bezier(.2,.8,.2,1) forwards,pulse 5s 2.4s ease-in-out infinite;box-shadow:0 0 120px rgba(244,42,65,.55)}
+@keyframes rise{from{transform:translate(-50%,40%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:.28}}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,4.2rem);line-height:1.15;background:linear-gradient(90deg,#fff,var(--gold),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite,fadeUp 1.2s ease both;max-width:900px}
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero p{color:var(--mut);margin:18px 0 28px;max-width:560px;font-size:1.05rem;animation:fadeUp 1.4s .3s ease both}
+.hero .btn{animation:fadeUp 1.4s .5s ease both}
+section{padding:80px 6%}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .4s,box-shadow .4s,border-color .4s}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(245,197,24,.3)}
+.card canvas{width:100%;display:block;aspect-ratio:1}
+.cap{padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;color:var(--mut)}
+.cap b{color:var(--tx)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}
+.rv.in{opacity:1;transform:none}
+.studio{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
+.panel{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:18px}
+label.lbl{font-size:.9rem;color:var(--mut)}
+input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#06100c;color:var(--tx);font:inherit}
+input[type=file]{color:var(--mut)}
+#sc{width:100%;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.5);border:1px solid rgba(245,197,24,.25);transition:opacity .4s}
+footer{text-align:center;padding:40px;color:var(--mut);border-top:1px solid rgba(255,255,255,.06)}
+@media(max-width:800px){.studio{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<header>
+  <span class="logo" data-i="brand"></span>
+  <div class="ctrl">
+    <button class="btn" id="mus">🎵 <span data-i="music"></span></button>
+    <button class="btn" id="lang">EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="sun"></div>
+  <h1 data-i="tag"></h1>
+  <p data-i="sub"></p>
+  <a class="btn primary" href="#tpl" data-i="cta"></a>
+</section>
+
+<section id="tpl">
+  <h2 data-i="tplT"></h2>
+  <p class="sub" data-i="tplS"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="studio">
+  <h2 data-i="stT"></h2>
+  <div class="studio" style="margin-top:28px">
+    <div class="panel">
+      <label class="lbl" data-i="up"></label>
+      <input type="file" id="up" accept="image/*"/>
+      <label class="lbl" data-i="name"></label>
+      <input type="text" id="nm" maxlength="32"/>
+      <p class="lbl"><span data-i="sel"></span>: <strong id="selName" style="color:var(--gold)"></strong></p>
+      <button class="btn primary" id="dl" data-i="dl"></button>
+    </div>
+    <canvas id="sc" width="1080" height="1080"></canvas>
+  </div>
+</section>
+
+<footer data-i="foot"></footer>
+</div>
+
+<script>
+const I18N={
+bn:{brand:'বিজয় ফ্রেম স্টুডিও',tag:'আপনার ছবিকে বিজয়ের ফ্রেমে সাজান',sub:'১০টি প্রিমিয়াম টেমপ্লেট থেকে বেছে নিন, আপনার ছবি যোগ করুন, আর মুহূর্তেই ডাউনলোড করুন।',cta:'টেমপ্লেট দেখুন',tplT:'টেমপ্লেট বেছে নিন',tplS:'প্রতিটির ডেমো দেখে পছন্দের ফ্রেমে ক্লিক করুন',stT:'আপনার ফ্রেম তৈরি করুন',up:'আপনার ছবি আপলোড করুন',name:'আপনার নাম',dl:'ডাউনলোড করুন (PNG)',music:'বিজয়ের সুর',sel:'নির্বাচিত টেমপ্লেট',foot:'১৬ ডিসেম্বর — বিজয় দিবসের শুভেচ্ছা'},
+en:{brand:'Bijoy Frame Studio',tag:'Frame your photo in the spirit of Victory',sub:'Pick from 10 premium templates, add your photo, and download instantly.',cta:'View templates',tplT:'Choose a template',tplS:'Check each demo and click the frame you love',stT:'Create your frame',up:'Upload your photo',name:'Your name',dl:'Download (PNG)',music:'Victory melody',sel:'Selected template',foot:'16 December — Happy Victory Day'}
+};
+
+const TPL=[
+{id:'liberation',style:'sun',c1:'#00523c',c2:'#06100c',ac:'#f42a41',bn:'স্বাধীন বাংলা',en:'Free Bangla'},
+{id:'victory71',style:'rays',c1:'#06100c',c2:'#003d2c',ac:'#f42a41',bn:'বিজয় ১৯৭১',en:'Victory 1971'},
+{id:'golden',style:'frame',c1:'#2a1f05',c2:'#0d2a1f',ac:'#f5c518',bn:'সোনার বাংলা',en:'Golden Bengal'},
+{id:'shaheed',style:'wave',c1:'#1a1a1a',c2:'#3a0d12',ac:'#e63946',bn:'শহীদের স্মরণে',en:'In Memory of Martyrs'},
+{id:'lalsobuj',style:'stripes',c1:'#006a4e',c2:'#8a1a22',ac:'#ffffff',bn:'লাল সবুজ',en:'Red & Green'},
+{id:'jamdani',style:'dots',c1:'#f6efe0',c2:'#e8dcc2',ac:'#006a4e',bn:'জামদানি ঐতিহ্য',en:'Jamdani Heritage'},
+{id:'ekushey',style:'stripes',c1:'#0b2e25',c2:'#06100c',ac:'#f42a41',bn:'একুশের চেতনা',en:'Spirit of Ekushey'},
+{id:'mukti',style:'rays',c1:'#1c2b24',c2:'#0a120e',ac:'#f5c518',bn:'মুক্তিযোদ্ধা',en:'Freedom Fighter'},
+{id:'dhaka',style:'wave',c1:'#003d2c',c2:'#06100c',ac:'#5ee3b5',bn:'ঢাকা আমার',en:'Proud of Dhaka'},
+{id:'minimal',style:'minimal',c1:'#ffffff',c2:'#eef5f2',ac:'#006a4e',bn:'বিজয়',en:'Victory'}
+];
+
+let lang='bn', img=null, tpl=TPL[0];
+const $=id=>document.getElementById(id);
+
+function deco(x,W,H,t){
+  const s=t.style;
+  if(s==='sun'){x.beginPath();x.arc(W/2,H*.44,W*.36,0,Math.PI*2);x.fillStyle=t.ac;x.globalAlpha=.25;x.fill();x.globalAlpha=1;}
+  else if(s==='rays'){x.translate(W/2,H*.44);x.globalAlpha=.08;x.fillStyle=t.ac;for(let i=0;i<24;i++){x.rotate(Math.PI/12);x.beginPath();x.moveTo(0,0);x.lineTo(W*.9,-W*.03);x.lineTo(W*.9,W*.03);x.closePath();x.fill();}x.globalAlpha=1;}
+  else if(s==='stripes'){x.fillStyle=t.ac;x.globalAlpha=.07;for(let y=0;y<H;y+=W/14)x.fillRect(0,y,W,W/56);x.globalAlpha=1;}
+  else if(s==='dots'){x.fillStyle=t.ac;x.globalAlpha=.15;for(let i=0;i<W;i+=W/22)for(let j=0;j<H;j+=W/22){x.beginPath();x.arc(i,j,W*.004,0,Math.PI*2);x.fill();}x.globalAlpha=1;}
+  else if(s==='frame'){x.strokeStyle=t.ac;x.lineWidth=W*.012;x.strokeRect(W*.04,W*.04,W*.92,H*.92);x.lineWidth=2;x.strokeRect(W*.07,W*.07,W*.86,H*.86);}
+  else if(s==='wave'){x.strokeStyle=t.ac;x.lineWidth=3;x.globalAlpha=.35;for(let k=0;k<3;k++){x.beginPath();for(let px=0;px<=W;px+=10){const y=H*.8+k*22+Math.sin(px/W*6+k)*W*.02;px?x.lineTo(px,y):x.moveTo(px,y);}x.stroke();}x.globalAlpha=1;}
+  else if(s==='minimal'){x.strokeStyle=t.ac;x.lineWidth=W*.006;x.strokeRect(W*.05,W*.05,W*.9,H*.9);}
+}
+
+function draw(cv,t,im,name){
+  const W=cv.width,H=cv.height,x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,t.c1);g.addColorStop(1,t.c2);
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();deco(x,W,H,t);x.restore();
+  const cx=W/2,cy=H*.44,r=W*.22;
+  x.beginPath();x.arc(cx,cy,r+W*.02,0,Math.PI*2);x.fillStyle=t.ac;x.fill();
+  x.save();x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.clip();
+  if(im){const s=Math.max(2*r/im.width,2*r/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,cx-w/2,cy-h/2,w,h);}
+  else{x.fillStyle='rgba(255,255,255,.18)';x.fillRect(cx-r,cy-r,2*r,2*r);x.fillStyle='rgba(255,255,255,.7)';x.font=`${W*.14}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('👤',cx,cy);}
+  x.restore();
+  const col=t.style==='minimal'?'#06100c':'#ffffff';
+  x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle=col;x.font=`700 ${W*.075}px 'Hind Siliguri',sans-serif`;
+  x.fillText(name||(lang==='bn'?'আপনার নাম':'Your Name'),cx,H*.84);
+  x.fillStyle=t.ac;x.font=`600 ${W*.04}px 'Hind Siliguri',sans-serif`;
+  x.fillText(lang==='bn'?t.bn:t.en,cx,H*.91);
+  x.fillStyle=col;x.font=`400 ${W*.025}px 'Hind Siliguri',sans-serif`;x.globalAlpha=.7;
+  x.fillText(lang==='bn'?'১৬ ডিসেম্বর · বিজয় দিবস':'16 December · Victory Day',cx,H*.955);x.globalAlpha=1;
+}
+
+function render(){
+  $('sc').style.opacity=.4;
+  draw($('sc'),tpl,img,$('nm').value);
+  $('sc').style.opacity=1;
+}
+
+function paintGrid(){
+  TPL.forEach(t=>{
+    t.cv.width=300;t.cv.height=300;
+    draw(t.cv,t,null,'');
+    t.lbl.innerHTML=`<b>${lang==='bn'?t.bn:t.en}</b><span>${lang==='bn'?'০'+(TPL.indexOf(t)+1):TPL.indexOf(t)+1}</span>`;
+  });
+}
+
+function pick(t){
+  tpl=t;
+  TPL.forEach(o=>o.card.classList.toggle('sel',o===t));
+  $('selName').textContent=lang==='bn'?t.bn:t.en;
+  render();
+  $('studio').scrollIntoView({behavior:'smooth'});
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=I18N[lang][el.dataset.i]);
+  $('lang').textContent=lang==='bn'?'EN':'বাং';
+  $('nm').placeholder=lang==='bn'?'যেমন: রহিম উদ্দিন':'e.g. Rahim Uddin';
+  $('selName').textContent=lang==='bn'?tpl.bn:tpl.en;
+  paintGrid();
+  render();
+}
+
+/* Build template grid */
+TPL.forEach((t,i)=>{
+  const d=document.createElement('div');
+  d.className='card rv';
+  d.innerHTML='<canvas></canvas><div class="cap"></div>';
+  d.onclick=()=>pick(t);
+  $('grid').appendChild(d);
+  t.card=d;t.cv=d.querySelector('canvas');t.lbl=d.querySelector('.cap');
+});
+TPL[0].card.classList.add('sel');
+
+/* Reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* Upload, name, download */
+$('up').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const im=new Image();
+  im.onload=()=>{img=im;render();};
+  im.src=URL.createObjectURL(f);
+};
+$('nm').oninput=render;
+$('dl').onclick=()=>$('sc').toBlob(b=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bijoy-frame.png';a.click();
+});
+$('lang').onclick=()=>{lang=lang==='bn'?'en':'bn';applyLang();};
+
+/* Particles */
+const fx=$('fx'),fc=fx.getContext('2d');let P=[];
+function resize(){fx.width=innerWidth;fx.height=innerHeight;P=Array.from({length:70},()=>({x:Math.random()*fx.width,y:Math.random()*fx.height,r:Math.random()*2+.5,vy:Math.random()*.4+.1,a:Math.random()}));}
+function loop(){
+  fc.clearRect(0,0,fx.width,fx.height);
+  P.forEach(p=>{p.y-=p.vy;if(p.y<0){p.y=fx.height;p.x=Math.random()*fx.width;}
+    fc.beginPath();fc.arc(p.x,p.y,p.r,0,Math.PI*2);fc.fillStyle=`rgba(245,197,24,${p.a*.6})`;fc.fill();});
+  requestAnimationFrame(loop);
+}
+addEventListener('resize',resize);resize();loop();
+
+/* Victory instrumental: plays music.mp3 if present, otherwise an original synthesized melody */
+let ac=null,nextT=0,timer=null,synthOn=false,audioEl=null;
+const CHORDS=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];
+const MEL=[[392,523,587,523],[349,440,523,440],[294,349,440,523],[392,392,523,587]];
+function tone(f,t,d,v,type){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.start(t);o.stop(t+d+.05);
+}
+function bar(t,i){
+  CHORDS[i].forEach(f=>tone(f,t,2,.035,'triangle'));
+  MEL[i].forEach((f,j)=>tone(f,t+j*.5,.45,.07,'sine'));
+}
+let bi=0;
+function sched(){while(nextT<ac.currentTime+1.5){bar(nextT,bi%4);bi++;nextT+=2;}}
+function synthStart(){
+  ac=ac||new AudioContext();ac.resume();
+  nextT=ac.currentTime+.1;sched();timer=setInterval(sched,300);synthOn=true;
+}
+function synthStop(){clearInterval(timer);if(ac)ac.suspend();synthOn=false;}
+
+$('mus').onclick=()=>{
+  if(audioEl&&!audioEl.paused){audioEl.pause();$('mus').classList.remove('on');return;}
+  if(synthOn){synthStop();$('mus').classList.remove('on');return;}
+  audioEl=new Audio('music.mp3');audioEl.loop=true;
+  audioEl.play().then(()=>$('mus').classList.add('on')).catch(()=>{audioEl=null;synthStart();$('mus').classList.add('on');});
+};
+
+applyLang();
+</script>
+</body>
+</html>
