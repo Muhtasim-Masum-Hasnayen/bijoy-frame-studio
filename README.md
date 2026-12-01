@@ -93,7 +93,7 @@ cd bijoy-frame-studio
 <table>
   <tr>
     <td align="center" width="200">
-      <img src="https://github.com/YOUR_GITHUB_USERNAME.png" width="150" style="border-radius:50%;" alt="Muhtasim Masum Hasnayen"/>
+      <img src="https://github.com/Muhtasim-Masum-Hasnayen/bijoy-frame-studio/blob/main/Muhtasim_Masum_Hasnayen.jpeg" width="150" style="border-radius:50%;" alt="Muhtasim Masum Hasnayen"/>
     </td>
     <td>
       <h3>Muhtasim Masum Hasnayen</h3>
