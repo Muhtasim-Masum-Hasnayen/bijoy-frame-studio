@@ -112,23 +112,21 @@ cd bijoy-frame-studio
 আপনার যদি এই প্রজেক্ট ভালো লাগে, একটি ⭐ দিন এবং আমার সাথে যোগাযোগ রাখুন!
 
 <p align="center">
-  <a href="https://github.com/YOUR_GITHUB_USERNAME">
+  <a href="https://github.com/Muhtasim-Masum-Hasnayen">
     <img src="https://img.shields.io/badge/Follow_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub"/>
   </a>
   &nbsp;
-  <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME">
+  <a href="https://www.linkedin.com/in/muhtasim-masum-hasnayen-048517273/">
     <img src="https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect on LinkedIn"/>
   </a>
 </p>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=YOUR_GITHUB_USERNAME&show_icons=true&theme=dark&hide_border=true&bg_color=06100c&title_color=F5C518&icon_color=f42a41&text_color=eaf6f0" alt="GitHub Stats" height="170"/>
-</p>
+
 
 ---
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:f42a41,50:006a4e,100:006a4e&height=120&section=footer&text=জয়%20বাংলা&fontSize=36&fontColor=F5C518&animation=twinkling" alt="Footer"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:f42a41,50:006a4e,100:006a4e&height=120&section=footer&text=বাংলাদেশ%20জিন্দাবাদ%20&fontSize=36&fontColor=F5C518&animation=twinkling" alt="Footer"/>
 </p>
 
 <p align="center"><sub>© 2026 · ১৬ ডিসেম্বর — বিজয় দিবসের শুভেচ্ছা 🇧🇩</sub></p>
